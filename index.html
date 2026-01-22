@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Neon Dodge — Simple Web Game</title>
+  <meta name="description" content="Game web sederhana: hindari rintangan, kumpulkan skor. Support keyboard & touch." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <img class="brandmark" src="bles-logo.png" alt="BlesProduction" />
+      <div class="brand-text">
+        <div class="title">Neon Dodge</div>
+        <div class="subtitle">Hindari rintangan — skor setinggi mungkin</div>
+      </div>
+    </div>
+
+    <div class="hud" role="status" aria-live="polite">
+      <div class="pill"><span class="label">Skor</span> <span id="score">0</span></div>
+      <div class="pill"><span class="label">Best</span> <span id="best">0</span></div>
+      <button id="btnPause" class="btn" type="button" aria-pressed="false">Pause</button>
+      <button id="btnLeaderboard" class="btn btn-ghost" type="button">Leaderboard</button>
+      <button id="btnRestart" class="btn btn-ghost" type="button">Restart</button>
+    </div>
+  </header>
+
+  <main class="stage" role="main">
+    <canvas id="game" width="960" height="540" aria-label="Game canvas"></canvas>
+
+    <section class="panel" id="overlay" aria-hidden="false">
+      <div class="card">
+        <h1>Neon Dodge</h1>
+        <p class="muted">
+          Gerakkan pemain untuk menghindari balok jatuh. Semakin lama bertahan, skor makin tinggi.
+        </p>
+
+        <div class="howto">
+          <div class="howto-col">
+            <h3>Kontrol</h3>
+            <ul>
+              <li><b>PC</b>: ← → atau A/D</li>
+              <li><b>HP</b>: swipe kiri/kanan</li>
+              <li><b>Pause</b>: P</li>
+            </ul>
+          </div>
+          <div class="howto-col">
+            <h3>Tips</h3>
+            <ul>
+              <li>Jangan menepi terlalu lama</li>
+              <li>Waspadai balok cepat</li>
+              <li>Kecepatan naik tiap level</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cta">
+          <button id="btnStart" class="btn btn-primary" type="button">Mulai</button>
+</div>
+</div>
+    </section>
+
+    <section class="toast" id="toast" aria-live="polite" aria-atomic="true"></section>
+<section class="modal" id="leaderboardModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-label="Leaderboard">
+        <div class="modal-head">
+          <div class="modal-title">Leaderboard</div>
+          <button class="btn btn-ghost" id="btnCloseLB" type="button">Tutup</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row">
+            <label class="field">
+              <span>Nama</span>
+              <input id="playerName" maxlength="14" placeholder="mis. Lion" />
+            </label>
+            <button class="btn btn-primary" id="btnSubmitScore" type="button">Kirim Skor</button>
+          </div>
+
+          <div class="table">
+            <div class="thead">
+              <div>#</div><div>Nama</div><div>Skor</div><div>Waktu</div>
+            </div>
+            <div class="tbody" id="lbRows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="footer">
+    <div class="muted" style="font-size:12px;margin-top:14px;">© <span id="year"></span> BlesProduction</div>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
